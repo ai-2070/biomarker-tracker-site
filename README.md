@@ -21,9 +21,10 @@ bun run sync   # copy the app's knowledge in and check the formulas (see below)
   names, if the build renames them). The hero's button names the visitor's system
   (`src/components/download-button.tsx`) and goes straight to the Windows installer; Mac and Linux
   visitors pick their file in the download section.
-- The online demo at `demo.biomarkers.ai2070.net` is the product's own static build in demo mode
-  (`bun run --cwd apps/web build:demo` in the product repository), deployed as its own Vercel
-  project. Every "Try it" button goes there.
+- The online demo at `demo.biomarkers.ai2070.net` is its own repository,
+  [biomarker-tracker-demo](https://github.com/ai-2070/biomarker-tracker-demo): the app's static
+  page at a pinned release, with a small patch that opens the example profile. Every "Try it"
+  button goes there.
 - `public/art/`: fourteen of the app's food drawings, rendered from `FoodArt.tsx` with the accent
   colour written in.
 - `public/llms.txt`: a plain summary for AI search tools.
@@ -99,6 +100,6 @@ Import this repository as a Vercel project (framework: Next.js; it picks up the 
 the defaults work). Then add the domain `biomarkers.ai2070.net` in the project's settings and
 create the DNS record Vercel shows (a `CNAME` for `biomarkers` pointing at Vercel).
 
-The online demo at `demo.biomarkers.ai2070.net` is a separate Vercel project from the product
-repository: install `bun install`, build `bun run --cwd apps/web build:demo`, output
-`apps/web/dist-demo`.
+The online demo at `demo.biomarkers.ai2070.net` is a separate Vercel project from
+[biomarker-tracker-demo](https://github.com/ai-2070/biomarker-tracker-demo), which has its own
+deploy notes.

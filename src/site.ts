@@ -14,8 +14,8 @@ export const SITE = {
   /** The licence named in the product's package.json. */
   license: "MIT",
   /**
-   * The online demo: the app's static build with the example profile
-   * (`bun run --cwd apps/web build:demo` in the product repo, its own
+   * The online demo: the app's static page at a pinned release, opened on
+   * the example profile (github.com/ai-2070/biomarker-tracker-demo, its own
    * Vercel project). Everything a visitor adds stays in their browser.
    */
   demo: "https://demo.biomarkers.ai2070.net",
