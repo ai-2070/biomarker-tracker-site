@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* The product's own palette (DESIGN.md, "The Quiet Clinic Chart"): white cards
+   on a near-white ground, ink text, hairlines and one green. Amber and red are
+   kept for state in the app, so the page never uses them. */
+:root {
+  --canvas: #f4f6f7;
+  --surface: #ffffff;
+  --sunken: #f5f7f9;
+  --ink: #12161b;
+  --ink-2: #545b65;
+  --line: #e4e7eb;
+  --line-strong: #cfd4da;
+  --accent: #17785d;
+  --accent-soft: #e8f5f0;
+  --chart-line: #1e9070;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-chart-line: var(--chart-line);
+  --font-sans: var(--font-inter), -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-kode), ui-monospace, Menlo, monospace;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  /* Jumps land clear of the sticky header. */
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Mono labels name the thing they sit on, never a teaser above a heading. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Figures read as figures: serif, tabular, never bold. */
+.figure {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Short, calm entrances: an 8px rise as a section scrolls in, where the
+   browser supports scroll-driven animation and the visitor allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+  .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.1s var(--ease-soft) 0.2s forwards;
+  }
+}
+
+/* The hero demo's press: a ring that grows and fades under the pointer. */
+.demo-press {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: press 420ms var(--ease-soft) forwards;
+}
+
+@keyframes press {
+  from {
+    opacity: 0.35;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

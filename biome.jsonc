@@ -1,0 +1,37 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
+  "root": true,
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  // Prettier formats; Biome only lints.
+  "formatter": { "enabled": false },
+  "assist": { "enabled": false },
+  "css": { "parser": { "tailwindDirectives": true } },
+  // The icon is a favicon, not content, so it needs no title.
+  "files": { "includes": ["**", "!next-env.d.ts", "!**/*.svg"] },
+  "linter": {
+    "enabled": true,
+    "domains": { "react": "recommended", "next": "recommended" },
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        // Flags selectors for unrelated elements that happen to share a child combinator.
+        "noDescendingSpecificity": "off",
+        "useThrowNewError": "error",
+        "useThrowOnlyError": "error",
+      },
+      "suspicious": {
+        "noUnusedExpressions": "error",
+        // Lists here are fixed from data; their place is their identity.
+        "noArrayIndexKey": "off",
+      },
+      "correctness": {
+        "useExhaustiveDependencies": {
+          "level": "error",
+          "options": { "reportUnnecessaryDependencies": false },
+        },
+      },
+      // The React Compiler's own checks, what eslint-plugin-react-hooks ran before.
+      "nursery": { "useReactCompiler": "error" },
+    },
+  },
+}

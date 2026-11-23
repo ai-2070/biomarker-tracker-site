@@ -1,0 +1,39 @@
+# Biomarker Tracker
+
+> A free, open-source (MIT), local-first blood test and biomarker tracker. It keeps years of lab results and body measurements in one chart, works out biological age with PhenoAge (Levine et al., 2018), heart age (Framingham, D'Agostino 2008) and fitness age (HUNT 3), and explains every marker in plain words with sources. No account, no cloud, no telemetry. Not medical advice and not a medical device.
+
+- Website: https://biomarkers.ai2070.net
+- Online demo (the app in the browser, with a made-up example profile): https://demo.biomarkers.ai2070.net
+- Source code: https://github.com/ai-2070/biomarker-tracker
+- Made by AI 2070: https://ai2070.net
+
+## What it does
+
+- Lab results from any lab, converted to one unit per marker; lab report PDFs read on the computer in English, German, Hungarian, French, Spanish and Italian; photos and scanned reports read by an AI model the user sets up, then checked by the user.
+- Biological age (PhenoAge from nine blood markers), heart age and fitness age, kept apart and never averaged; pace of aging; DunedinPACE recorded as the lab reports it.
+- Habits and before-and-after comparisons judged against the normal spread of the person's own results.
+- Imports from Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp and Huawei Health exports, or any CSV.
+- Research pages for 60 foods (each with "Then and now": what ancient writers believed, with the source passage), 64 supplements and 14 lifestyle topics, with graded findings and evidence maps.
+- Protocols with interaction warnings, meals and an intake analyzer against EFSA reference values.
+- A printable report and questions for your doctor, written from the user's own results.
+- An optional assistant, Brain, on a model the user chooses: zero-retention cloud APIs, local models (Ollama, LM Studio) or agent programs.
+
+## Free calculators and guides on this site
+
+These run in the browser, with the app's own code, and send nothing anywhere.
+
+- PhenoAge calculator (biological age from nine blood tests): https://biomarkers.ai2070.net/phenoage-calculator
+- Heart age calculator (Framingham, BMI version): https://biomarkers.ai2070.net/heart-age-calculator
+- Fitness age calculator (VO₂max, HUNT 3): https://biomarkers.ai2070.net/fitness-age-calculator
+- Grip strength by age (Dodds 2014 norms): https://biomarkers.ai2070.net/tests/grip-strength
+- Five-times sit-to-stand test (SHARE and Asian norms): https://biomarkers.ai2070.net/tests/five-times-sit-to-stand
+- 30-second chair stand test (Polish norms, 60+): https://biomarkers.ai2070.net/tests/30-second-chair-stand
+- Blood test results explained, one guide per marker with its usual range and a unit converter: https://biomarkers.ai2070.net/markers
+
+## Platforms and price
+
+Free. Desktop app for Windows 10 or 11, macOS 12 or later and Linux, version 1.0.0 (released 2026-11-23): https://biomarkers.ai2070.net/#download, or every file at https://github.com/ai-2070/biomarker-tracker/releases/latest. It also runs from source with Bun, and the online demo runs in any browser.
+
+## Privacy
+
+Each person's data is a folder on their own computer. Nothing is uploaded except research search terms (Europe PMC, PubMed) and, only if the user sets one up and confirms, questions or pictures sent to the AI provider they chose. Details: https://github.com/ai-2070/biomarker-tracker/blob/main/PRIVACY.md
