@@ -6,7 +6,7 @@ export const SITE = {
   name: "Biomarker Tracker",
   headline: "Your bloodwork, over the years, explained.",
   /** The page title: what people search for first, the name second. */
-  title: "Biomarker Tracker: free, open-source blood test tracker with biological age",
+  title: "Biomarker Tracker: free blood test tracker with biological age",
   /** The meta description: keep it under about 160 characters. */
   description:
     "Track years of blood test results in one chart, see your biological age (PhenoAge) and read what every marker means, with sources. Free, open source, private.",

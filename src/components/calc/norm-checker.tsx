@@ -69,7 +69,25 @@ export function NormChecker({ test, example }: { test: FitnessTest; example: { s
             <Waiting>Fill in your sex, age and result to compare it with people like you.</Waiting>
           </ResultCard>
         ) : (
-          test.norms.map((set) => <SetResult key={set.label} test={test} set={set} sex={sex} age={a} value={v} />)
+          <>
+            {test.norms.map((set) => (
+              <SetResult key={set.label} test={test} set={set} sex={sex} age={a} value={v} />
+            ))}
+            {test.groups && <GroupResult groups={test.groups} value={v} />}
+            {test.cutoffs
+              ?.filter((c) => a >= c.ageFrom && (c.ageTo === undefined || a <= c.ageTo))
+              .map((c) => (
+                <ResultCard key={c.label} label={`The ${fmt(c.below)}-second check, ages ${c.ageFrom}${c.ageTo ? `–${c.ageTo}` : " and over"}`}>
+                  <p className="font-serif text-[2rem] leading-tight">
+                    {v < c.below ? `Under ${fmt(c.below)} seconds` : `${fmt(c.below)} seconds or more`}
+                  </p>
+                  <p className="mt-2 text-lg leading-snug text-ink-2">{v < c.below ? c.failed : c.passed}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-ink-2">
+                    {c.source.title} ({c.source.year}). A link in one group of people, not a prediction for you.
+                  </p>
+                </ResultCard>
+              ))}
+          </>
         )}
         <p className="px-1 text-sm leading-relaxed text-ink-2">
           Worked out in your browser with the app's own code. Nothing you type is sent anywhere, and nothing is saved.
@@ -81,26 +99,58 @@ export function NormChecker({ test, example }: { test: FitnessTest; example: { s
 
 function SetResult({ test, set, sex, age, value }: { test: FitnessTest; set: NormSet; sex: Sex; age: number; value: number }) {
   const row = normRow(set, sex, age);
-  const who = `${sex === "m" ? "men" : "women"} ${rowAges(row)}`;
+  const rows = set.rows.filter((r) => r.sex === sex || r.sex === "any");
+  // A table that mixes the sexes compares you with people, not men or women.
+  const noun = rows.every((r) => r.sex === "any") ? "people" : sex === "m" ? "men" : "women";
+  const who = `${noun} ${rowAges(row)}`;
+  if (rows.length === 0) {
+    return (
+      <ResultCard label={set.label}>
+        <Waiting>This table has {sex === "m" ? "women" : "men"} only, so it can't place your result.</Waiting>
+      </ResultCard>
+    );
+  }
   if (!row) {
-    const rows = set.rows.filter((r) => r.sex === sex || r.sex === "any");
     const from = Math.min(...rows.map((r) => r.ageFrom));
+    const ranges = [...new Set(rows.map((r) => rowAges(r).replace(/^aged /, "")))];
     return (
       <ResultCard label={set.label}>
         <Waiting>
-          This table starts at {from}, so it can't place a result at {fmt(age)}.
+          {age < from
+            ? `This table starts at ${from}, so it can't place a result at ${fmt(age)}.`
+            : rows.every((r) => r.ageTo !== undefined && r.ageTo < age)
+              ? `This table stops at ${Math.max(...rows.map((r) => r.ageTo ?? r.ageFrom))}, so it can't place a result at ${fmt(age)}.`
+              : `This table covers ${ranges.join(" and ")} only, so it can't place a result at ${fmt(age)}.`}
         </Waiting>
       </ResultCard>
     );
   }
   const place = placeInRow(set, row, value);
-  const match = ageMatch(set, sex, value, test.higherIsBetter);
+  // When every age's typical result is the same (all at the time limit), no age can be matched.
+  const typical = new Set(rows.map((r) => r.p50 ?? r.mean));
+  const match = typical.size > 1 ? ageMatch(set, sex, value, test.higherIsBetter) : undefined;
   return (
     <ResultCard label={set.label}>
       {place && <p className="font-serif text-[2rem] leading-tight text-balance">{standing(place, test.higherIsBetter, who)}</p>}
-      {match && <p className="mt-2 text-lg text-ink-2">{matchText(match, sex)}</p>}
+      {match && <p className="mt-2 text-lg text-ink-2">{matchText(match, noun)}</p>}
       <Scale row={row} value={value} unit={test.unit} higherIsBetter={test.higherIsBetter} />
       <p className="mt-4 text-sm leading-relaxed text-ink-2">{set.population}</p>
+    </ResultCard>
+  );
+}
+
+/** Which of a study's outcome groups a result falls in, and what the study found. */
+function GroupResult({ groups, value }: { groups: NonNullable<FitnessTest["groups"]>; value: number }) {
+  const n = Math.floor(value);
+  const band = groups.bands.find(([min, max]) => n >= min && (max === undefined || n <= max));
+  if (!band) return null;
+  return (
+    <ResultCard label={groups.title}>
+      <p className="font-serif text-[2rem] leading-tight">{band[1] === undefined ? `In the ${band[0]} or more group` : `In the ${band[0]}–${band[1]} group`}</p>
+      <p className="mt-2 text-lg leading-snug text-ink-2">{groups.text}</p>
+      <p className="mt-4 text-sm leading-relaxed text-ink-2">
+        {groups.protocol} {groups.source.title} ({groups.source.year}).
+      </p>
     </ResultCard>
   );
 }
@@ -118,17 +168,16 @@ function standing(place: NormPlace, higherIsBetter: boolean, who: string): strin
   return `Better than ${lo}–${hi}% of ${who}`;
 }
 
-function matchText(m: AgeMatch, sex: Sex): string {
-  const who = sex === "m" ? "men" : "women";
+function matchText(m: AgeMatch, who: string): string {
   switch (m.kind) {
     case "age":
-      return `Typical of ${who} about ${m.age}.`;
+      return `Typical of ${who} about ${m.age} in this table.`;
     case "best":
-      return `At or better than typical for ${who} at their best age, around ${m.age}.`;
+      return `At or better than typical for ${who} at their best age in this table, around ${m.age}.`;
     case "youngest":
       return `At or better than typical for the youngest ${who} measured (${m.ageTo ? `${m.ageFrom}–${m.ageTo}` : m.ageFrom}).`;
     case "oldest":
-      return `Below typical even for ${who} ${m.age} and over.`;
+      return `Below typical even for the oldest ${who} in this table.`;
   }
 }
 

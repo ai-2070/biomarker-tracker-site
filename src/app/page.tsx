@@ -111,11 +111,11 @@ export default function Home() {
         <Why />
         <Figures />
         <Features />
+        <Brain />
         <ThenAndNow />
         <Doctor />
         <More />
         <TryIt />
-        <Brain />
         <Privacy />
         <Methods />
         <Calculators />

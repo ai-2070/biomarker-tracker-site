@@ -17,10 +17,12 @@ export function generateStaticParams() {
 }
 
 /** The search phrase first: "Ferritin: normal range, high and low levels". */
+/** Search results show about 60 characters, so a long name gives way to its abbreviation ("eGFR"); the page's heading keeps the full name. */
 function title(m: Marker): string {
-  const name = displayName(m);
+  const full = displayName(m);
+  const name = m.abbreviation && full.length > 24 ? m.abbreviation : full;
   if (m.personalRange || !m.defaultRanges) return `${name}: what it measures, high and low results`;
-  return isLabTest(m) ? `${name} blood test: normal range, high and low levels` : `${name}: normal range and what it means`;
+  return isLabTest(m) ? `${name} blood test: normal range, high and low` : `${name}: normal range and what it means`;
 }
 
 export async function generateMetadata({ params }: PageProps<"/markers/[slug]">): Promise<Metadata> {

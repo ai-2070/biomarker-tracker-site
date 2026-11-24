@@ -6,7 +6,7 @@ import { WRAP } from "@/components/sections";
 import { AppBand, Block, Bullets, calculatorLd, Intro, MoreTools, NotAdvice, Prose, Sources, Steps, SubPage } from "@/components/subpage";
 import type { Sex } from "@/lib/ages";
 import { clip, pageMeta } from "@/lib/meta";
-import { testBySlug, testHref, TESTS } from "@/lib/tests";
+import { sexesCombined, testBySlug, testHref, TESTS } from "@/lib/tests";
 import { TOOLS } from "@/lib/tools";
 import { SITE } from "@/site";
 
@@ -21,12 +21,16 @@ const EXAMPLES: Record<string, { sex: Sex; age: string; value: string }> = {
   grip_strength: { sex: "f", age: "47", value: "30" },
   sit_to_stand_5x: { sex: "m", age: "62", value: "11" },
   chair_stand_30s: { sex: "f", age: "68", value: "14" },
+  one_leg_stand: { sex: "f", age: "62", value: "18" },
+  pushups: { sex: "m", age: "44", value: "30" },
 };
 
 const KEYWORDS: Record<string, string[]> = {
   grip_strength: ["grip strength by age", "grip strength norms", "handgrip strength calculator", "average grip strength", "dynamometer norms"],
   sit_to_stand_5x: ["five times sit to stand test", "5 times sit to stand norms", "sit to stand test by age", "5xSTS", "chair rise test"],
   chair_stand_30s: ["30 second chair stand test", "30 second sit to stand norms", "chair stand test by age", "senior fitness test"],
+  pushups: ["push up test", "push up test by age", "how many push ups should I be able to do", "1 minute push up test", "push ups and heart health"],
+  one_leg_stand: ["one leg stand test", "single leg stance test norms", "stand on one leg test by age", "10 second one leg test", "balance test"],
 };
 
 const covers = (a: { from: number; to?: number }) => (a.to ? `${a.from} to ${a.to}` : `${a.from} and over`);
@@ -35,7 +39,7 @@ export async function generateMetadata({ params }: PageProps<"/tests/[slug]">): 
   const t = testBySlug((await params).slug);
   if (!t) return {};
   return pageMeta({
-    title: `${t.headline}: norms and percentile calculator`,
+    title: `${t.headline}: calculator and norms`,
     description: clip(`Free ${t.name.toLowerCase()} calculator: compare your result with published norms for your sex and age (${covers(t.ages)}). ${t.summary}`),
     path: testHref(t),
     keywords: KEYWORDS[t.id],
@@ -60,7 +64,10 @@ export default async function Page({ params }: PageProps<"/tests/[slug]">) {
       <Intro title={t.headline}>
         <p>{t.summary}</p>
         <p>
-          Enter your result to see where it falls among people of your sex and age, in published tables for ages {covers(t.ages)}: {t.norms.map((n) => n.label).join(" and ")}.
+          Enter your result to see where it falls among {sexesCombined(t) ? "people your age" : "people of your sex and age"}, in published tables for ages{" "}
+          {covers(t.ages)}: {t.norms.map((n) => n.label).join(" and ")}.
+          {t.groups ? ` It also shows which group of the ${t.groups.source.year} firefighter study your count falls in.` : ""}
+          {t.cutoffs?.length ? ` It also shows the ${t.cutoffs.map((c) => `${c.below}-second check for ages ${c.ageFrom}–${c.ageTo}`).join(" and ")}.` : ""}
         </p>
       </Intro>
 

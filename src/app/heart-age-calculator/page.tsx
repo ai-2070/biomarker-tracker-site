@@ -8,7 +8,7 @@ import { TOOLS } from "@/lib/tools";
 import { inRepo, SITE } from "@/site";
 
 const PATH = "/heart-age-calculator";
-const TITLE = "Heart age calculator: Framingham 10-year risk, no cholesterol needed";
+const TITLE = "Heart age calculator (Framingham, no cholesterol needed)";
 const DESCRIPTION =
   "Free heart age calculator from the Framingham risk model (BMI version). Enter blood pressure, height, weight, smoking and diabetes to see your heart age and 10-year risk.";
 

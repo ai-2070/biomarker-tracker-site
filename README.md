@@ -32,8 +32,8 @@ bun run sync   # copy the app's knowledge in and check the formulas (see below)
   `sitemap.xml` and link previews.
 - `src/components/sections.tsx`: every section of the landing page and its copy, top to bottom.
 - `src/app/phenoage-calculator`, `heart-age-calculator`, `fitness-age-calculator`: the three age
-  calculators. `src/app/tests/[slug]`: grip strength, five-times sit-to-stand and the 30-second
-  chair stand against published norms. `src/app/markers`: an index and one guide per marker, each
+  calculators. `src/app/tests/[slug]`: grip strength, five-times sit-to-stand, the 30-second
+  chair stand and the one-leg stand against published norms. `src/app/markers`: an index and one guide per marker, each
   with a box to check your own result. `src/app/calculators`: the list of all of them.
 - `src/components/calc/`: the calculators' client components. `src/components/subpage.tsx`: the
   frame every page but the landing page shares.

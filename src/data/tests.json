@@ -1854,5 +1854,441 @@
         "n": 81
       }
     ]
+  },
+  {
+    "id": "pushups",
+    "slug": "push-up-test",
+    "name": "Push-ups",
+    "headline": "Push-up test by age",
+    "unit": "reps",
+    "conversions": {
+      "reps": 1
+    },
+    "higherIsBetter": true,
+    "summary": "How many push-ups you can do in one minute with good form. It measures the endurance of the chest, shoulder and upper-arm muscles, and depends on body weight, technique and motivation.",
+    "high": "More push-ups for your age and sex means more upper-body muscular endurance.",
+    "low": "Fewer push-ups for your age and sex means less upper-body muscular endurance. It says nothing on its own about heart health.",
+    "howTo": [
+      "Warm up for a few minutes first.",
+      "Do standard push-ups from the toes: the officers' table is for toe push-ups, and knee push-ups can't be compared with it.",
+      "Hands slightly wider than shoulder-width apart, fingers pointing forward, body straight and stiff from head to heels, hips neither sagging nor raised.",
+      "Ask someone to put a fist on the floor under your chest. Lower yourself until your chest touches it, then push back up until the elbows are straight. That is one push-up.",
+      "Do as many as you can in one minute. You may rest only at the top, arms straight and body still straight.",
+      "Stop at one minute, or when you can't do another with good form, and write down the number.",
+      "For later comparisons, test at a similar time of day, rested, and not right after other upper-body exercise."
+    ],
+    "safety": [
+      "Stop at once if you feel chest pain, dizziness, light-headedness or unusual shortness of breath (the stop symptoms used in Yang et al. 2019), and contact a doctor if it happens.",
+      "If you have heart disease, high blood pressure that is not under control, or have been told to avoid strenuous effort, check with your doctor before testing to exhaustion.",
+      "The test may not suit people with shoulder, elbow or wrist problems (ACE contraindications); a doctor or physiotherapist can suggest an alternative.",
+      "A test to exhaustion depends on motivation; a person new to exercise may stop early, and a person pushing too hard may lose form and strain a joint."
+    ],
+    "limits": [
+      "It measures upper-body muscular endurance only, not heart health, aerobic fitness or overall strength.",
+      "The result depends on how deep each push-up goes, the pace, practice and motivation; numbers done with a different technique are not comparable.",
+      "Heavier people lift more weight with each push-up, so the count partly reflects body size.",
+      "Knee push-ups and toe push-ups use different norms and are not interchangeable; converting one into the other is an estimate, not a measurement.",
+      "The officers' table is from fit working men in one US state (Colorado State Patrol, 2014–2015), not the general public, and its percentiles were worked out from each age group's average and spread. There is no openly published table for women here yet.",
+      "Evidence linking push-ups to health is limited to one study of male firefighters (a link) and one Canadian population study (no link); there is no outcome evidence for women.",
+      "A low score is not a diagnosis, and a high score does not rule out heart disease."
+    ],
+    "groups": {
+      "title": "The firefighter study's groups",
+      "bands": [
+        [
+          0,
+          10
+        ],
+        [
+          11,
+          20
+        ],
+        [
+          21,
+          30
+        ],
+        [
+          31,
+          40
+        ],
+        [
+          41
+        ]
+      ],
+      "text": "In male firefighters in Indiana (USA), average age 40, those who did more push-ups had fewer heart and blood vessel events over the next 10 years; 41 or more had far fewer than 10 or fewer. The groups also differed in age, weight, blood pressure and smoking, so the evidence is very low.",
+      "protocol": "That study counted push-ups in time with a metronome at 80 beats a minute, up to 80, so a one-minute count isn't exactly the same measure.",
+      "source": {
+        "pmid": "30768197",
+        "doi": "10.1001/jamanetworkopen.2018.8341",
+        "title": "Association Between Push-up Exercise Capacity and Future Cardiovascular Events Among Active Adult Men",
+        "year": 2019,
+        "studyType": "observational",
+        "n": 1104
+      }
+    },
+    "evidence": [
+      {
+        "claim": "In male firefighters in Indiana (USA), aged about 21 to 66 (average 40), those who could do more push-ups at a check-up had fewer heart and blood vessel events over the next 10 years. Men who did 41 or more had far fewer events than men who did 10 or fewer.",
+        "grade": "very low",
+        "whyThisGrade": [
+          "Observational: shows a link, not that push-ups prevent heart disease.",
+          "One group of active working men; the authors say it may not apply to women, older or inactive people.",
+          "Few events: 37 in total and 1 in the 41-or-more group, so the estimates are imprecise (IRR 0.04, 95% CI 0.01-0.36).",
+          "The push-up groups also differed in age, weight, blood pressure, cholesterol and smoking; the authors say these may explain much of the difference and that the results do not support push-ups as an independent predictor.",
+          "About a quarter of the firefighters had no push-up result; no correction for multiple comparisons."
+        ],
+        "studies": [
+          {
+            "pmid": "30768197",
+            "doi": "10.1001/jamanetworkopen.2018.8341",
+            "title": "Association Between Push-up Exercise Capacity and Future Cardiovascular Events Among Active Adult Men",
+            "year": 2019,
+            "studyType": "observational",
+            "n": 1104
+          }
+        ]
+      },
+      {
+        "claim": "In a sample of Canadian adults (men and women, 20-69 years) followed for 13 years, push-up scores showed no pattern with the risk of dying once age, smoking, body size and estimated aerobic fitness were taken into account. Sit-ups did.",
+        "grade": "low",
+        "whyThisGrade": [
+          "Observational, one national sample measured in 1981.",
+          "238 deaths in 13 years; limited numbers could hide a small link.",
+          "Push-ups were compared in age- and sex-specific quartiles, not by the cut-offs used in norm tables."
+        ],
+        "studies": [
+          {
+            "pmid": "11984288",
+            "doi": "10.1097/00005768-200205000-00002",
+            "title": "Musculoskeletal fitness and risk of mortality",
+            "year": 2002,
+            "studyType": "observational",
+            "n": 8116
+          }
+        ]
+      }
+    ],
+    "norms": [
+      {
+        "label": "US highway patrol officers (men)",
+        "source": {
+          "pmid": "28588897",
+          "doi": "10.1186/s40557-017-0173-0",
+          "title": "A physical fitness profile of state highway patrol officers by gender and age",
+          "year": 2017,
+          "studyType": "observational",
+          "n": 578
+        },
+        "population": "578 male Colorado State Patrol troopers tested in 2014–2015 (82 aged 20–29, 198 aged 30–39, 246 aged 40–49, 52 aged 50–59). A fit working group, not the general public, so most people will place lower here than among people their age.",
+        "kind": "percentiles",
+        "rows": [
+          {
+            "sex": "m",
+            "ageFrom": 20,
+            "ageTo": 29,
+            "p5": 23.6,
+            "p10": 28.9,
+            "p20": 35.4,
+            "p25": 37.9,
+            "p30": 40.1,
+            "p40": 44,
+            "p50": 47.7,
+            "p60": 51.4,
+            "p70": 55.3,
+            "p75": 57.5,
+            "p80": 60,
+            "p90": 66.5,
+            "p95": 71.8
+          },
+          {
+            "sex": "m",
+            "ageFrom": 30,
+            "ageTo": 39,
+            "p5": 16,
+            "p10": 21.4,
+            "p20": 27.9,
+            "p25": 30.5,
+            "p30": 32.7,
+            "p40": 36.8,
+            "p50": 40.5,
+            "p60": 44.3,
+            "p70": 48.3,
+            "p75": 50.5,
+            "p80": 53.1,
+            "p90": 59.7,
+            "p95": 65
+          },
+          {
+            "sex": "m",
+            "ageFrom": 40,
+            "ageTo": 49,
+            "p5": 11.4,
+            "p10": 17,
+            "p20": 23.8,
+            "p25": 26.4,
+            "p30": 28.7,
+            "p40": 32.9,
+            "p50": 36.7,
+            "p60": 40.5,
+            "p70": 44.7,
+            "p75": 47,
+            "p80": 49.6,
+            "p90": 56.4,
+            "p95": 62
+          },
+          {
+            "sex": "m",
+            "ageFrom": 50,
+            "ageTo": 59,
+            "p5": 7.9,
+            "p10": 13.1,
+            "p20": 19.4,
+            "p25": 21.9,
+            "p30": 24.1,
+            "p40": 27.9,
+            "p50": 31.5,
+            "p60": 35.1,
+            "p70": 39,
+            "p75": 41.2,
+            "p80": 43.6,
+            "p90": 50,
+            "p95": 55.1
+          }
+        ],
+        "note": "Table 5 of the paper, rounded to one decimal. The authors worked the percentiles out from each age group's average and spread, so they assume a bell-shaped spread rather than counting results. Push-ups as in the officers' test: as many as possible in one minute, chest down to a partner's fist. Women aren't in the table: only 29 female officers had a result.",
+        "licence": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    ],
+    "ages": {
+      "from": 20,
+      "to": 59
+    },
+    "sources": [
+      {
+        "pmid": "30768197",
+        "doi": "10.1001/jamanetworkopen.2018.8341",
+        "title": "Association Between Push-up Exercise Capacity and Future Cardiovascular Events Among Active Adult Men",
+        "year": 2019,
+        "studyType": "observational",
+        "n": 1104
+      },
+      {
+        "pmid": "11984288",
+        "doi": "10.1097/00005768-200205000-00002",
+        "title": "Musculoskeletal fitness and risk of mortality",
+        "year": 2002,
+        "studyType": "observational",
+        "n": 8116
+      }
+    ]
+  },
+  {
+    "id": "one_leg_stand",
+    "slug": "one-leg-stand-test",
+    "name": "One-leg stand",
+    "headline": "One-leg stand test",
+    "unit": "s",
+    "conversions": {
+      "s": 1
+    },
+    "higherIsBetter": true,
+    "summary": "How many seconds you can stand on one leg without support, with your eyes open. It reflects standing balance, which relies on the legs, the inner ear, sight and the nerves that sense where your feet are.",
+    "high": "Standing longer on one leg for your age means better balance.",
+    "low": "Not managing 10 seconds on one leg at ages 51–75 was linked to higher death rates in one study. Poor balance can have many causes; a doctor can look into it, especially after a fall.",
+    "howTo": [
+      "Stand barefoot on a firm, flat floor, right next to a wall or kitchen counter you could grab, with someone nearby.",
+      "Cross your arms over your chest, as in the British study, and use the same position every time.",
+      "Keep your eyes open and look at a fixed point ahead. Lift one foot clear of the floor, bending that knee behind you. Start the clock when the foot leaves the floor.",
+      "Stop the clock when the lifted foot touches the floor or the standing leg, the standing foot moves, your arms uncross, you touch the wall, or you reach 30 seconds.",
+      "If you try more than once, keep the best time, and test the same way next time. Enter your eyes-open time; the British table stops at 30 seconds, so a longer time counts as 30."
+    ],
+    "safety": [
+      "Fall risk: always do it next to a wall or counter you can grab at once, on a non-slip floor, with nothing around you to fall onto. Ideally someone stands beside you.",
+      "Stop and sit down if you feel dizzy or unsteady.",
+      "If you can't hold 10 s with eyes open and you are over 50, mention it to your doctor, especially if you have fallen or feel unsteady."
+    ],
+    "limits": [
+      "Studies use different time limits (10, 30, 45, 60 or 120 s), arm positions, numbers of tries and legs. A 'normal' time only means something next to the same protocol, and the time limit caps what can be shown.",
+      "With eyes open, most healthy adults under 60 reach the time limit, so the test mainly picks out people at the low end; it can't rank fit people.",
+      "Open norms are thin: the British birth cohort here covers only ages 53 and 60–64, men and women together. Larger norms exist (Springer 2007, ages 18–99; Canadian CLSA 2023, 45–85) but were not open to read, so their numbers aren't here.",
+      "It doesn't tell you why balance is poor (legs, feet, inner ear, eyes, nerves, medicines, fear of falling), and a single try varies from day to day.",
+      "Being linked to higher death rates in groups doesn't make it a prediction for one person, and no study found here shows that improving your time lowers that risk.",
+      "On its own it predicts falls poorly; a history of falls says more."
+    ],
+    "cutoffs": [
+      {
+        "label": "Could not complete a 10-second one-leg stand (ages 51–75): linked to higher death rates in one Brazilian cohort",
+        "ageFrom": 51,
+        "ageTo": 75,
+        "below": 10,
+        "source": {
+          "pmid": "35728834",
+          "doi": "10.1136/bjsports-2021-105360",
+          "title": "Successful 10-second one-legged stance performance predicts survival in middle-aged and older individuals",
+          "year": 2022,
+          "studyType": "observational",
+          "n": 1702
+        },
+        "passed": "In one Brazilian study of people 51 to 75, those who couldn't stand on one leg for 10 seconds died at a higher rate over the next 7 years or so than those who could.",
+        "failed": "In one Brazilian study of people 51 to 75, those who couldn't stand on one leg for 10 seconds died at a higher rate over the next 7 years or so. Poor balance has many causes; mention it to your doctor, especially if you have fallen or feel unsteady."
+      }
+    ],
+    "evidence": [
+      {
+        "claim": "Among people aged 51 to 75, those who could not stand on one leg for 10 seconds died at a higher rate over the next 7 years or so than those who could.",
+        "grade": "low",
+        "whyThisGrade": [
+          "One observational cohort, 1,702 people (68% men) assessed 2008–2020, median follow-up 7 years; the authors are at the CLINIMEX exercise medicine clinic in Rio de Janeiro, Brazil (record affiliations), and the abstract doesn't say how people were recruited, so it is probably not a population sample",
+          "Deaths: 17.5% of those who couldn't do it vs 4.6% of those who could; hazard ratio 1.84 (95% CI 1.23 to 2.78) after adjusting for age, sex, BMI and illnesses",
+          "The authors note recent falls and physical activity were not accounted for",
+          "Shows a link, not that training balance lowers risk",
+          "Read from the abstract only"
+        ],
+        "studies": [
+          {
+            "pmid": "35728834",
+            "doi": "10.1136/bjsports-2021-105360",
+            "title": "Successful 10-second one-legged stance performance predicts survival in middle-aged and older individuals",
+            "year": 2022,
+            "studyType": "observational",
+            "n": 1702
+          }
+        ]
+      },
+      {
+        "claim": "At age 53, people with the poorest one-leg balance with eyes closed, and especially those who couldn't do the test, had higher death rates up to age 66.",
+        "grade": "low",
+        "whyThisGrade": [
+          "One British birth cohort, 2,766 people, 177 deaths over 13 years",
+          "Unable to do the test vs best fifth: fully adjusted hazard ratio 9.61 (5.32 to 17.39); lowest fifth vs best fifth: 2.53 (1.48 to 4.33); the middle fifths showed no clear pattern",
+          "Balance predicted death about as well as grip strength and chair rising together (C index 0.70 vs 0.71)",
+          "Observational: illness may cause both poor balance and earlier death"
+        ],
+        "studies": [
+          {
+            "pmid": "24787359",
+            "doi": "10.1136/bmj.g2219",
+            "title": "Physical capability in mid-life and survival over 13 years of follow-up: British birth cohort study",
+            "year": 2014,
+            "studyType": "observational",
+            "n": 2766
+          }
+        ]
+      },
+      {
+        "claim": "Across studies of older people, not being able to do a standing balance test is linked to somewhat higher death rates.",
+        "grade": "low",
+        "whyThisGrade": [
+          "A 2024 meta-analysis of 15 cohort studies: hazard ratio 1.14 (1.07 to 1.21) after adjustment, with very high heterogeneity (I² 88%); the authors rated it moderate (GRADE). Read from the abstract only; it covers static balance tests in general, not only one-leg stands",
+          "A 2010 meta-analysis found that all 5 studies of standing balance pointed toward higher mortality with poorer balance, but they measured balance too differently to be pooled",
+          "Mostly people over 70; observational"
+        ],
+        "studies": [
+          {
+            "pmid": "38336358",
+            "doi": "10.1177/01640275241232392",
+            "title": "Performance in a Balance Test and Prediction of All-Cause Mortality in Community-Dwelling Elderly Ambulatory Individuals: A Systematic Review and Meta-analysis",
+            "year": 2024,
+            "studyType": "meta-analysis"
+          },
+          {
+            "pmid": "20829298",
+            "doi": "10.1136/bmj.c4467",
+            "title": "Objectively measured physical capability levels and mortality: systematic review and meta-analysis",
+            "year": 2010,
+            "studyType": "meta-analysis"
+          }
+        ]
+      },
+      {
+        "claim": "In people in their 50s and 60s, one-leg balance time on its own is a poor way to tell who will fall in the coming years. Having fallen before predicts falls better.",
+        "grade": "low",
+        "whyThisGrade": [
+          "One large British birth cohort, balance at 53 and 60–64, falls self-reported up to age 68",
+          "Accuracy was poor (AUC 0.577–0.600 for sex plus balance); the 'best' cut-offs (27–29 s eyes open, 3–5 s eyes closed) gave no useful discrimination",
+          "Long gaps (4–15 years) between test and falls, and self-reported falls, may weaken the link",
+          "Contradicts the common use of fixed one-leg cut-offs as fall screens"
+        ],
+        "studies": [
+          {
+            "pmid": "36699981",
+            "doi": "10.3389/fspor.2022.1066913",
+            "title": "Prognostic accuracy of the one-legged balance test in predicting falls: 15-years of midlife follow-up in a British birth cohort study",
+            "year": 2022,
+            "studyType": "observational"
+          }
+        ]
+      }
+    ],
+    "norms": [
+      {
+        "label": "Britain (1946 birth cohort)",
+        "source": {
+          "pmid": "36699981",
+          "doi": "10.3389/fspor.2022.1066913",
+          "title": "Prognostic accuracy of the one-legged balance test in predicting falls: 15-years of midlife follow-up in a British birth cohort study",
+          "year": 2022,
+          "studyType": "observational"
+        },
+        "population": "MRC National Survey of Health and Development: a British birth cohort (all born in one week in March 1946), tested by research nurses at home at age 53 (1999) and 60–64; up to 2,508 people in this analysis.",
+        "kind": "percentiles",
+        "ceiling": 30,
+        "rows": [
+          {
+            "sex": "any",
+            "ageFrom": 53,
+            "ageTo": 53,
+            "p25": 28,
+            "p50": 30,
+            "p75": 30
+          },
+          {
+            "sex": "any",
+            "ageFrom": 60,
+            "ageTo": 64,
+            "p25": 12.5,
+            "p50": 30,
+            "p75": 30
+          }
+        ],
+        "note": "Capped at 30 s: 74.0% at 53 and 52.5% at 60–64 reached the cap, so this only separates people at the bottom. Men and women combined. Among the people who did the test (1.6% at 53 and 3.9% at 60–64 couldn't for health reasons). One birth year only, so it says nothing about other ages. Time limit 30 s: a longer time counts as 30 s here. Men and women together.",
+        "licence": {
+          "name": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    ],
+    "ages": {
+      "from": 53,
+      "to": 64
+    },
+    "sources": [
+      {
+        "pmid": "36699981",
+        "doi": "10.3389/fspor.2022.1066913",
+        "title": "Prognostic accuracy of the one-legged balance test in predicting falls: 15-years of midlife follow-up in a British birth cohort study",
+        "year": 2022,
+        "studyType": "observational"
+      },
+      {
+        "pmid": "35728834",
+        "doi": "10.1136/bjsports-2021-105360",
+        "title": "Successful 10-second one-legged stance performance predicts survival in middle-aged and older individuals",
+        "year": 2022,
+        "studyType": "observational",
+        "n": 1702
+      },
+      {
+        "pmid": "24787359",
+        "doi": "10.1136/bmj.g2219",
+        "title": "Physical capability in mid-life and survival over 13 years of follow-up: British birth cohort study",
+        "year": 2014,
+        "studyType": "observational",
+        "n": 2766
+      }
+    ]
   }
 ]

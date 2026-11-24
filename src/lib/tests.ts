@@ -32,6 +32,10 @@ export interface FitnessTest {
   limits: string[];
   evidence: FitnessEvidence[];
   norms: NormSet[];
+  /** Single-number thresholds from a study ("under 10 s at 51–75"), checked next to the tables. */
+  cutoffs?: { label: string; ageFrom: number; ageTo?: number; below: number; source: Citation; passed: string; failed: string }[];
+  /** A study's outcome groups ("41 or more"), with what it found; `bands` are [min, max], the last open-ended. */
+  groups?: { title: string; bands: [number, number?][]; text: string; protocol: string; source: Citation };
   /** The ages the shown tables cover, for the page's copy. */
   ages: { from: number; to?: number };
   sources: Citation[];
@@ -40,3 +44,5 @@ export interface FitnessTest {
 export const TESTS = data as unknown as FitnessTest[];
 export const testBySlug = (slug: string) => TESTS.find((t) => t.slug === slug);
 export const testHref = (t: Pick<FitnessTest, "slug">) => `/tests/${t.slug}`;
+/** Whether every table shown mixes men and women, so the copy says "people your age". */
+export const sexesCombined = (t: Pick<FitnessTest, "norms">) => t.norms.every((n) => n.rows.every((r) => r.sex === "any"));

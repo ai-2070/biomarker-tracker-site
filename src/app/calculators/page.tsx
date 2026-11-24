@@ -1,6 +1,6 @@
 import { WRAP } from "@/components/sections";
-import { AppBand, at, Intro, LinkCard, SubPage } from "@/components/subpage";
-import { MARKERS } from "@/lib/marker-data";
+import { AppBand, at, Intro, SubPage } from "@/components/subpage";
+import { ToolGroups } from "@/components/tool-groups";
 import { pageMeta } from "@/lib/meta";
 import { TOOLS } from "@/lib/tools";
 import { SITE } from "@/site";
@@ -8,7 +8,7 @@ import { SITE } from "@/site";
 export const metadata = pageMeta({
   title: "Free biological age, heart age and fitness calculators",
   description:
-    "Free calculators from published research: PhenoAge biological age from a blood test, Framingham heart age, VO₂max fitness age, grip strength and chair-rise norms by age.",
+    "Free calculators from published research: PhenoAge biological age, Framingham heart age, VO₂max fitness age, and grip, chair-rise, push-up and balance norms.",
   path: "/calculators",
   keywords: ["biological age calculator", "health calculators", "heart age calculator", "fitness age calculator", "grip strength by age"],
 });
@@ -34,20 +34,7 @@ export default function Page() {
       </Intro>
 
       <div className={WRAP}>
-        <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {TOOLS.map((t) => (
-            <li key={t.href}>
-              <LinkCard href={t.href} title={t.title} meta={t.meta}>
-                {t.what}
-              </LinkCard>
-            </li>
-          ))}
-          <li>
-            <LinkCard href="/markers" title="Blood test results, explained" meta="Guides">
-              {MARKERS.length} marker guides with usual ranges, what high and low results mean, and a unit converter.
-            </LinkCard>
-          </li>
-        </ul>
+        <ToolGroups level="h2" />
       </div>
 
       <AppBand title="All of these, worked out from your own records.">

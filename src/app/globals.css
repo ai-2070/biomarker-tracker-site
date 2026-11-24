@@ -14,6 +14,8 @@
   --accent: #17785d;
   --accent-soft: #e8f5f0;
   --chart-line: #1e9070;
+  /* The accent on the Brain section's dark band, where the green itself is too dark to read. */
+  --brain-accent: #74d3ad;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -28,6 +30,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-chart-line: var(--chart-line);
+  --color-brain-accent: var(--brain-accent);
   --font-sans: var(--font-inter), -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-kode), ui-monospace, Menlo, monospace;
@@ -117,5 +120,53 @@ body {
 @keyframes draw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+/* The Brain demo: the running step's dot, the status dots, the caret. */
+.brain-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brain-pulse 900ms ease-in-out infinite;
+}
+.brain-dot {
+  animation: brain-dot 1.2s ease-in-out infinite;
+}
+.brain-caret {
+  animation: brain-caret 1s steps(1) infinite;
+}
+
+@keyframes brain-pulse {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.5;
+  }
+}
+
+@keyframes brain-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes brain-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The Brain demo's page behind Brain, fading over to the next conversation's. */
+.brain-swap {
+  animation: brain-swap 700ms var(--ease-soft) both;
+}
+
+@keyframes brain-swap {
+  from {
+    opacity: 0;
   }
 }

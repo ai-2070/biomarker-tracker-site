@@ -28,6 +28,7 @@ These run in the browser, with the app's own code, and send nothing anywhere.
 - Grip strength by age (Dodds 2014 norms): https://biomarkers.ai2070.net/tests/grip-strength
 - Five-times sit-to-stand test (SHARE and Asian norms): https://biomarkers.ai2070.net/tests/five-times-sit-to-stand
 - 30-second chair stand test (Polish norms, 60+): https://biomarkers.ai2070.net/tests/30-second-chair-stand
+- One-leg stand test (British 1946 birth cohort at 53 and 60–64, and the 10-second check for 51–75): https://biomarkers.ai2070.net/tests/one-leg-stand-test
 - Blood test results explained, one guide per marker with its usual range and a unit converter: https://biomarkers.ai2070.net/markers
 
 ## Platforms and price

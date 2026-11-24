@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { DOWNLOADS, inRepo, RELEASE, RELEASE_PAGE, SITE } from "@/site";
-import { TOOLS } from "@/lib/tools";
+import { BrainShowcase } from "./brain-demo";
 import { DownloadButton } from "./download-button";
+import { ToolGroups } from "./tool-groups";
 import { HeroDemo } from "./hero-demo";
-import { Check, GitHubIcon, Heading, LINK, LinkCard, Logo, PRIMARY, PrimaryButton, SecondaryButton, Shot } from "./ui";
+import { Check, GitHubIcon, Heading, LINK, Logo, PRIMARY, PrimaryButton, SecondaryButton, Shot } from "./ui";
 
 /* Every claim on this page comes from the product's README, CLAUDE.md,
    PRODUCT.md or PRIVACY.md, or from its code. There are no users, testimonials
@@ -17,6 +18,7 @@ export const WRAP = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12";
    last item shows only from xl, where there is room for it. */
 const NAV: [string, string][] = [
   ["Features", "/#features"],
+  ["AI assistant", "/#brain"],
   ["Calculators", "/calculators"],
   ["Markers", "/markers"],
   ["FAQ", "/#faq"],
@@ -171,7 +173,7 @@ export function Why() {
 
 const FIGURES: { value: string; label: string; note: string }[] = [
   { value: "81", label: "Markers", note: "blood and urine, each explained with sources" },
-  { value: "60", label: "Foods", note: "each with Then and now and a pen-and-ink drawing" },
+  { value: "138", label: "Research pages", note: "60 foods, 64 supplements and 14 lifestyle topics, with graded findings" },
   { value: "11", label: "Device exports", note: "Apple Health, Garmin, Oura, Whoop and more" },
   { value: "0", label: "Trackers", note: "no analytics, tracking or error reporting" },
 ];
@@ -426,7 +428,7 @@ export function ThenAndNow() {
             ))}
           </ul>
           <figcaption className="mt-6 text-center text-sm text-ink-2">
-            A few of the sixty pen-and-ink drawings, in the manner of old herbals.
+            A few of the 60 pen-and-ink drawings, one for every food.
           </figcaption>
         </figure>
       </div>
@@ -557,7 +559,7 @@ export function TryIt() {
     <section aria-labelledby="try-title" className="bg-accent-soft">
       <div className={`${WRAP} grid items-center gap-8 py-16 sm:py-20 lg:grid-cols-12`}>
         <div className="rise lg:col-span-7">
-          <Heading id="try-title">Try it now, with five years of made-up results.</Heading>
+          <Heading id="try-title">Try it now, with five years of example results.</Heading>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
             The online demo is the app itself, running in your browser with the example profile.
             Everything works except Brain, the assistant, which needs the desktop app. Anything you add
@@ -593,27 +595,120 @@ const MODELS = [
   },
 ];
 
+const SAFEGUARDS = [
+  {
+    title: "Numbers from code",
+    body: "Every figure in an answer comes from the app's tested calculations. The model explains them; it doesn't do the maths.",
+  },
+  {
+    title: "Checked citations",
+    body: "A study counts only if Brain's search returned it in that conversation. Anything else is struck through, never linked.",
+  },
+  {
+    title: "Nothing without you",
+    body: "Protocols, meals and habits arrive as review cards. Nothing is created or started until you confirm.",
+  },
+  {
+    title: "Safety rules",
+    body: "It never diagnoses and never gives medicine or supplement doses. A result far outside the usual range gets a warning first, and blocks drafts.",
+  },
+  {
+    title: "Your name stays home",
+    body: "Your name and private notes are never sent. Research searches send search terms, not your profile.",
+  },
+];
+
+/* The app's skills/ folder and mcpPresets.ts. */
+const SKILLS = [
+  "Biological age",
+  "Clinical trials finder",
+  "Evidence review",
+  "Lab results explainer",
+  "Literature search",
+  "Medicine and supplement interactions",
+  "Nutrition analysis",
+  "Self-experiment design",
+];
+const MCP_SERVERS = [
+  "PubMed and Europe PMC",
+  "ClinicalTrials.gov",
+  "openFDA",
+  "BioMCP",
+  "Medical terminologies",
+  "Food and nutrition lookup",
+];
+
+function ToolBox({ title, body, items, more }: { title: string; body: ReactNode; items: string[]; more: string }) {
+  return (
+    <div className="rise rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
+      <h3 className="font-serif text-[1.75rem] leading-tight">{title}</h3>
+      <p className="mt-3 leading-relaxed text-white/70">{body}</p>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {items.map((item) => (
+          <li key={item} className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/85">
+            {item}
+          </li>
+        ))}
+        <li className="rounded-full border border-dashed border-brain-accent/60 px-3 py-1.5 text-sm text-brain-accent">{more}</li>
+      </ul>
+    </div>
+  );
+}
+
+/* A dark band: the one section that isn't on the page's light ground, so the assistant stands apart. */
 export function Brain() {
   return (
-    <section aria-labelledby="brain-title" className="py-20 sm:py-28">
+    <section id="brain" aria-labelledby="brain-title" className="overflow-hidden bg-ink py-20 text-white sm:py-28">
       <div className={WRAP}>
-        <div className="rise max-w-3xl">
-          <Heading id="brain-title">An assistant if you want one, on the model you choose.</Heading>
-          <p className="mt-5 text-lg leading-relaxed text-ink-2">
+        <div className="rise grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
+            <Heading id="brain-title">An optional AI assistant that shows its work, on the model you choose.</Heading>
+          </div>
+          <p className="text-lg leading-relaxed text-white/70 lg:col-span-5">
             Brain answers everyday questions about food, supplements, sleep, exercise and your own
-            results. Code does the maths and the model explains: every number comes from tested
-            code, and its citations are checked against the studies the search actually returned.
-            It never diagnoses, and never gives medicine or supplement doses.
+            results. You see every step it takes and every study it cites.
           </p>
         </div>
-        <ul className="mt-10 grid gap-3 md:grid-cols-3">
-          {MODELS.map((m) => (
-            <li key={m.label} className="rise rounded-xl border border-line bg-surface p-4 sm:p-5">
-              <p className="label text-accent">{m.label}</p>
-              <p className="mt-3 leading-relaxed text-ink-2">{m.names}</p>
+
+        <div className="mt-12 sm:mt-14">
+          <BrainShowcase models={MODELS} />
+        </div>
+
+        <ul className="mt-16 grid gap-x-8 gap-y-8 border-t border-white/10 pt-10 sm:grid-cols-2 lg:grid-cols-5">
+          {SAFEGUARDS.map((g) => (
+            <li key={g.title} className="rise">
+              <h3 className="flex items-center gap-2 font-medium text-white">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-brain-accent" />
+                {g.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/60">{g.body}</p>
             </li>
           ))}
         </ul>
+
+        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+          <ToolBox
+            title="Skills"
+            body="Eight built in, each a written method Brain follows for one kind of question. Add your own in the SKILL.md format; the safety rules still apply."
+            items={SKILLS}
+            more="+ your own skill"
+          />
+          <ToolBox
+            title="Research servers (MCP)"
+            body={
+              <>
+                Six ready-made medical and nutrition servers, on when Node.js is installed, and any other MCP
+                server you trust. They run on your computer, and{" "}
+                <a href={inRepo("PRIVACY.md")} className="underline decoration-white/40 underline-offset-2 hover:decoration-white">
+                  PRIVACY.md
+                </a>{" "}
+                lists where each one connects.
+              </>
+            }
+            items={MCP_SERVERS}
+            more="+ any MCP server"
+          />
+        </div>
       </div>
     </section>
   );
@@ -808,22 +903,11 @@ export function Calculators() {
               The calculators inside the app, as free pages: type in a blood test, a blood pressure, a VO₂max or a grip strength and see what the published
               models say. They run in your browser and send nothing anywhere.
             </p>
-            <p className="mt-4">
-              <a href="/markers" className={`${LINK} font-medium`}>
-                Or look up any blood test: what it measures and what high or low means
-              </a>
-            </p>
           </div>
         </div>
-        <ul className="mt-12 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {TOOLS.map((t) => (
-            <li key={t.href} className="rise">
-              <LinkCard href={t.href} title={t.title} meta={t.meta}>
-                {t.what}
-              </LinkCard>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-12">
+          <ToolGroups rise />
+        </div>
       </div>
     </section>
   );
