@@ -29,8 +29,8 @@ export const SITE = {
  * below, if the build renames them); every button follows.
  */
 export const RELEASE = {
-  version: "1.0.0",
-  date: "2026-11-23",
+  version: "1.1.0",
+  date: "2026-11-28",
 } as const;
 
 const tag = `v${RELEASE.version}`;

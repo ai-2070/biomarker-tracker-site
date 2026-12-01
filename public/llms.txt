@@ -11,12 +11,15 @@
 
 - Lab results from any lab, converted to one unit per marker; lab report PDFs read on the computer in English, German, Hungarian, French, Spanish and Italian; photos and scanned reports read by an AI model the user sets up, then checked by the user.
 - Biological age (PhenoAge from nine blood markers), heart age and fitness age, kept apart and never averaged; pace of aging; DunedinPACE recorded as the lab reports it.
-- Habits and before-and-after comparisons judged against the normal spread of the person's own results.
+- Today: what is planned from the person's protocols and habits, to tick off, with a calendar of what was done on which day. No streaks; days before the first tick are never counted as missed.
+- Before-and-after comparisons judged against normal test-to-test variation: published values from original open studies for 12 blood markers, and the spread of the person's own results when there are enough of them (the wider of the two is used).
+- Try one change: pick a result, choose one evidence-graded change, and the app plans the tests before and after.
+- Many lab reports imported at once, with one review per blood test.
 - Imports from Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp and Huawei Health exports, or any CSV.
 - Research pages for 60 foods (each with "Then and now": what ancient writers believed, with the source passage), 64 supplements and 14 lifestyle topics, with graded findings and evidence maps.
 - Protocols with interaction warnings, meals and an intake analyzer against EFSA reference values.
 - A printable report and questions for your doctor, written from the user's own results.
-- An optional assistant, Brain, on a model the user chooses: zero-retention cloud APIs, local models (Ollama, LM Studio) or agent programs.
+- An optional assistant, Brain, on a model the user chooses: zero-retention cloud APIs, local models (Ollama, LM Studio) or agent programs. It changes the person's data only when their message asks for it, with a receipt and Undo.
 
 ## Free calculators and guides on this site
 
@@ -33,7 +36,7 @@ These run in the browser, with the app's own code, and send nothing anywhere.
 
 ## Platforms and price
 
-Free. Desktop app for Windows 10 or 11, macOS 12 or later and Linux, version 1.0.0 (released 2026-11-23): https://biomarkers.ai2070.net/#download, or every file at https://github.com/ai-2070/biomarker-tracker/releases/latest. It also runs from source with Bun, and the online demo runs in any browser.
+Free. Desktop app for Windows 10 or 11, macOS 12 or later and Linux, version 1.1.0 (released 2026-11-28): https://biomarkers.ai2070.net/#download, or every file at https://github.com/ai-2070/biomarker-tracker/releases/latest. It also runs from source with Bun, and the online demo runs in any browser.
 
 ## Privacy
 

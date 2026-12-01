@@ -39,9 +39,9 @@ bun run sync   # copy the app's knowledge in and check the formulas (see below)
   frame every page but the landing page shares.
 - `src/components/ui.tsx`: the mark, buttons, screenshot frames and headings.
 - `src/app/opengraph-image.png`: the link preview (1200×630).
-- `public/shots/`: WebP copies of the product's `docs/screenshots/`, at 1200 and 2000 px wide.
-  They show the built-in example profile, whose results are all made up. Retake them in the
-  product repo and convert again when the app changes.
+- `public/shots/`: WebP screenshots of the app (last retaken for v1.1.0), at 1200 and 2000 px wide.
+  They show the built-in example profile, whose results are all made up. Retake them from the
+  example profile in an empty data folder when the app changes.
 
 ## The app's knowledge, copied in
 

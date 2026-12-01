@@ -232,7 +232,7 @@ function Spread({ f, flip, id, level = "h3" }: { f: Feature; flip: boolean; id?:
 const SPREADS: Feature[] = [
   {
     title: "Every result, from every lab, on one chart.",
-    body: "Type results in, drop in a lab report PDF, or take a photo of one. You check every value on a review screen before anything is saved.",
+    body: "Type results in, drop in a lab report PDF, or take a photo of one. Or choose years of reports at once: one review per blood test, oldest first. You check every value before anything is saved.",
     points: [
       "Markers recognised in English, German, Hungarian, French, Spanish and Italian",
       "Zoom, drag across a period to see its average and change, and overlay your habits",
@@ -263,18 +263,34 @@ const SPREADS: Feature[] = [
     ),
   },
   {
-    title: "Find out whether a change did anything.",
-    body: "Log supplements, diet changes, medicines and routines, then watch the markers you care about. “What changed” compares before and after against the normal spread of your own results, so a real change can be told from noise.",
+    title: "Your day, ticked off in one tap.",
+    body: "The dashboard opens on Today: everything you planned, from your protocols and habits, by morning, midday, evening and bedtime. Beside it, the re-tests coming up and how often you kept to each habit.",
     points: [
-      "Normal variation worked out from your own results, with three tests before and three after",
-      "Habits shaded on every chart, by type: supplements, diet, medicines, lifestyle",
-      "Framed as what happened in you, never as evidence for anyone else",
+      "Every day, some weekdays or every other day, and a switch to catch up on yesterday",
+      "Counted from your first tick, so days you didn't track are never called missed",
+      "No streaks, no scores and no guilt",
+    ],
+    visual: (
+      <Shot
+        name="today"
+        ratio={750 / 1200}
+        alt="Today on the dashboard: 3 of 7 done, with vitamin D3, collagen and vitamin C ticked in the morning, omega-3, an evening meal, red light therapy and a walk still to do, the next re-test, and how many days each habit was kept to"
+      />
+    ),
+  },
+  {
+    title: "Find out whether a change did anything.",
+    body: "Log supplements, diet changes, medicines and routines, then watch the markers you care about. “What changed” compares before and after against normal test-to-test variation, so a real change can be told from noise.",
+    points: [
+      "Twelve common markers use variation published in open studies, so one test before and one after can be judged",
+      "With three tests on each side, your own results count too, and the more cautious of the two is used",
+      "Says how often you kept to it, and what happened in you, never as evidence for anyone else",
     ],
     visual: (
       <Shot
         name="habit-experiment"
         ratio={932 / 1200}
-        alt="A habit, oats and beans every day for more fibre, with LDL cholesterol falling 17% and total cholesterol 11%, both beyond the shaded band of normal variation estimated from the person's own results"
+        alt="A habit, oats and beans every day for more fibre: LDL cholesterol fell 17%, more than its shaded band of normal variation from a published study, while total cholesterol's 11% fall is within its band"
       />
     ),
   },
@@ -490,6 +506,22 @@ export function Doctor() {
 
 const MORE: { title: string; body: string; shot: { name: string; alt: string } }[] = [
   {
+    title: "Try one change, and test it on yourself.",
+    body: "Pick a result you'd like to improve and one change, from research graded by evidence or your own. The app plans the tests you need before and after, then shows what happened. Options to discuss with your doctor, not instructions.",
+    shot: {
+      name: "try",
+      alt: "Try one change for LDL cholesterol: oats and barley and swapping saturated fats, both with high evidence and a Try this button, and other foods and diets researched for it",
+    },
+  },
+  {
+    title: "A calendar of what you did, and when.",
+    body: "A month coloured by how much of each day you ticked, for all habits or one, with blood test days marked. Tap any past day to see or fix its ticks, and what was measured that day.",
+    shot: {
+      name: "calendar",
+      alt: "Habits calendar for November 2026, each day coloured by how much was ticked, with November 26 open: all supplements, the evening meal and the walk done, and what was measured that day",
+    },
+  },
+  {
     title: "Your watch and scale, without made-up scores.",
     body: "Import Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp or Huawei Health exports, or any CSV, read on your computer. Weight, blood pressure, HRV, sleep and VO₂max, with no “readiness” scores.",
     shot: {
@@ -502,7 +534,7 @@ const MORE: { title: string; body: string; shot: { name: string; alt: string } }
     body: "Write down a supplement stack, diet or routine as a daily schedule. The app checks the items against each other and your medicines, shows EU intakes and upper limits, and links what research says about each one.",
     shot: {
       name: "protocol",
-      alt: "A protocol, Standard Routine: morning and midday items with EU intakes and upper limits, and Check before you start warnings such as calcium reducing iron absorption",
+      alt: "A protocol, Standard Routine: morning and midday items with EU intakes and upper limits, and Check before you start warnings such as calcium reducing iron absorption and vitamin E working against vitamin K",
     },
   },
   {
@@ -518,7 +550,7 @@ const MORE: { title: string; body: string; shot: { name: string; alt: string } }
     body: "Pages for 60 foods, 64 supplements and 14 lifestyle topics, with graded findings. Evidence maps show how the studies were found: every PubMed record searched, not papers picked by hand.",
     shot: {
       name: "evidence-map",
-      alt: "Evidence map for vitamin D and respiratory infections: counts from 100,400 records to the reviews that answer the question, a timeline of reviews and trials per year, and the chosen reviews",
+      alt: "Evidence map for vitamin D and fractures: counts from 100,400 records down to the reviews marked as answering the question, and the question each review was checked against",
     },
   },
 ];
@@ -528,7 +560,7 @@ export function More() {
     <section aria-labelledby="more-title" className="border-t border-line bg-surface py-20 sm:py-28">
       <div className={WRAP}>
         <div className="rise max-w-3xl">
-          <Heading id="more-title">Body, food and the research behind them.</Heading>
+          <Heading id="more-title">Habits, body, food and the research behind them.</Heading>
         </div>
         <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
           {MORE.map((m) => (
@@ -606,7 +638,7 @@ const SAFEGUARDS = [
   },
   {
     title: "Nothing without you",
-    body: "Protocols, meals and habits arrive as review cards. Nothing is created or started until you confirm.",
+    body: "Its own ideas arrive as review cards you confirm. It changes your data only when your message asks, and every change shows a receipt with Undo.",
   },
   {
     title: "Safety rules",
@@ -666,7 +698,8 @@ export function Brain() {
           </div>
           <p className="text-lg leading-relaxed text-white/70 lg:col-span-5">
             Brain answers everyday questions about food, supplements, sleep, exercise and your own
-            results. You see every step it takes and every study it cites.
+            results. You see every step it takes and every study it cites. Ask it to, and it also adds a
+            result, starts a habit or ticks off your omega-3.
           </p>
         </div>
 
@@ -818,9 +851,10 @@ const METHODS: { name: string; use: string; cite: string; paper?: string; code?:
     code: "packages/shared/src/core/fitnessAge.ts",
   },
   {
-    name: "Your own results",
-    use: "Whether a change is bigger than your results' normal spread: three tests before and three after, on a log scale, with limits widened for small numbers",
-    cite: "The app's before-and-after method",
+    name: "Test-to-test variation",
+    use: "Whether a change is bigger than normal: published variation for 12 blood markers from four original open studies, and with three tests on each side the spread of your own results. The wider of the two is used",
+    cite: "Lacher et al., 2010, and three others",
+    paper: "https://pubmed.ncbi.nlm.nih.gov/20540274/",
     code: "packages/shared/src/core/experiments.ts",
   },
   {
@@ -1091,6 +1125,14 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Any lab. Every marker is converted to one unit, so tests from different labs line up on one chart. Lab report PDFs with text are read on your computer in English, German, Hungarian, French, Spanish and Italian. Photos and scanned reports are read by the AI model you set up. Either way, you check every value before it is saved.",
   },
   {
+    q: "Can I import years of old lab reports at once?",
+    a: "Yes. Choose all your PDFs and photos together. You get one review per blood test, oldest first; repeats are folded together, and where two reports disagree the app leaves the choice to you. PDFs with text are read on your computer; photos and scans are read by the AI model you set up, after you confirm.",
+  },
+  {
+    q: "Does it help me keep to a routine?",
+    a: "Yes. Write down a protocol or a habit and the dashboard lists what is planned for today, to tick off. A calendar shows what you did on which day, and a before-and-after result says how often you kept to the change. There are no streaks, and days before your first tick are never counted as missed.",
+  },
+  {
     q: "Can I import from Apple Health, Garmin, Oura or Whoop?",
     a: "Yes, from the exports of Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp and Huawei Health, or from any CSV. Files are read on your computer and never uploaded.",
   },
@@ -1159,7 +1201,7 @@ const FOOTER_LINKS: [string, string][] = [
   ["Calculators", "/calculators"],
   ["Marker guides", "/markers"],
   ["GitHub", SITE.repo],
-  ["MIT licence", inRepo("package.json")],
+  ["MIT licence", inRepo("LICENSE")],
   ["Privacy", inRepo("PRIVACY.md")],
   ["Medical disclosure", inRepo("MEDICAL-DISCLOSURE.md")],
   ["Data licences", inRepo("DATA-LICENSES.md")],
