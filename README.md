@@ -103,3 +103,9 @@ create the DNS record Vercel shows (a `CNAME` for `biomarkers` pointing at Verce
 The online demo at `demo.biomarkers.ai2070.net` is a separate Vercel project from
 [biomarker-tracker-demo](https://github.com/ai-2070/biomarker-tracker-demo), which has its own
 deploy notes.
+
+## Licence
+
+This repository is public so the site can be built and deployed from it. It is not open source: no licence is
+granted, and all rights are reserved by AI 2070. The app itself, [Biomarker Tracker](https://github.com/ai-2070/biomarker-tracker),
+is open source under its own MIT licence.
