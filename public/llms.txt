@@ -34,9 +34,12 @@ These run in the browser, with the app's own code, and send nothing anywhere.
 - One-leg stand test (British 1946 birth cohort at 53 and 60–64, and the 10-second check for 51–75): https://biomarkers.ai2070.net/tests/one-leg-stand-test
 - Blood test results explained, one guide per marker with its usual range and a unit converter: https://biomarkers.ai2070.net/markers
 
+- Connections: what moved PhenoAge or heart age between two tests, 12 groups of markers read together, eGFR, free testosterone, HOMA-IR and non-HDL worked out from one blood test, and notes when short sleep or hard exercise came before a test.
+- Android app: Health Connect (read only), with heart rate while asleep and estimated active minutes worked out when the watch's app doesn't share them.
+
 ## Platforms and price
 
-Free. Desktop app for Windows 10 or 11, macOS 12 or later and Linux, version 1.1.0 (released 2026-11-28): https://biomarkers.ai2070.net/#download, or every file at https://github.com/ai-2070/biomarker-tracker/releases/latest. It also runs from source with Bun, and the online demo runs in any browser.
+Free. Desktop app for Windows 10 or 11, macOS 12 or later and Linux, and an Android app (Android 9 or newer, from GitHub, not Google Play), version 1.2.0 (released 2026-12-06): https://biomarkers.ai2070.net/#download, or every file at https://github.com/ai-2070/biomarker-tracker/releases/latest. The Android app keeps profiles on the phone, reads Health Connect (read only) and runs the assistant with the user's own API key or OpenRouter. It also runs from source with Bun, and the online demo runs in any browser.
 
 ## Privacy
 

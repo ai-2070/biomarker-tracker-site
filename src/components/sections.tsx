@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DOWNLOADS, inRepo, RELEASE, RELEASE_PAGE, SITE } from "@/site";
+import { ANDROID_APK, DOWNLOADS, inRepo, RELEASE, RELEASE_PAGE, SITE } from "@/site";
 import { BrainShowcase } from "./brain-demo";
 import { DownloadButton } from "./download-button";
 import { ToolGroups } from "./tool-groups";
@@ -19,6 +19,7 @@ export const WRAP = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-12";
 const NAV: [string, string][] = [
   ["Features", "/#features"],
   ["AI assistant", "/#brain"],
+  ["Android", "/#android"],
   ["Calculators", "/calculators"],
   ["Markers", "/markers"],
   ["FAQ", "/#faq"],
@@ -79,7 +80,7 @@ export function Hero() {
           <p className="mt-9 max-w-2xl text-lg leading-relaxed text-ink-2 sm:text-xl">
             {SITE.name} is a free, open-source blood test tracker. Keep years of lab results and body
             measurements in one chart, see your biological age, and read what the research says about
-            every marker, in plain words. It all stays on your computer.
+            every marker, in plain words. It all stays on your computer or phone.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <DownloadButton className={PRIMARY} />
@@ -151,8 +152,8 @@ const WHY = [
     body: "No medical training assumed. Every marker is explained, and every claim links to Europe PMC, EFSA or the original paper.",
   },
   {
-    title: "Yours, on your computer.",
-    body: "Each person is a folder. No account, no cloud, no analytics. Back a profile up as a .zip and move it anywhere.",
+    title: "Yours, on your computer or phone.",
+    body: "Each person is a folder on your computer, or in the Android app's own storage. No account, no cloud, no analytics. Back a profile up and move it anywhere.",
   },
 ];
 
@@ -523,7 +524,7 @@ const MORE: { title: string; body: string; shot: { name: string; alt: string } }
   },
   {
     title: "Your watch and scale, without made-up scores.",
-    body: "Import Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp or Huawei Health exports, or any CSV, read on your computer. Weight, blood pressure, HRV, sleep and VO₂max, with no “readiness” scores.",
+    body: "On Android, read Health Connect; on the computer, import Apple Health, Fitbit, Google Fit, Samsung Health, Garmin, Oura, Whoop, Withings, Polar, Zepp or Huawei Health exports, or any CSV. Weight, blood pressure, HRV, sleep and VO₂max, with no “readiness” scores.",
     shot: {
       name: "body",
       alt: "Body dashboard: weight, waist, waist-to-height ratio, BMI, blood pressure, resting heart rate, heart rate variability, sleep and blood oxygen",
@@ -584,6 +585,119 @@ export function More() {
   );
 }
 
+/* ——— Android ——— */
+
+/** What the app reads from Health Connect (apps/mobile's Health Connect plugin), in the app's own words. */
+const HEALTH_CONNECT_READS = [
+  "Steps",
+  "Heart rate",
+  "Resting heart rate",
+  "Heart rate variability",
+  "Blood oxygen",
+  "Weight",
+  "Body fat",
+  "Blood pressure",
+  "Blood glucose",
+  "VO₂max",
+  "Sleep and its stages",
+  "Exercise sessions",
+];
+
+/*
+ * The phone app. Built to grow: syncing with the desktop app is the next thing that
+ * goes here (the "Coming next" card), once it ships.
+ */
+export function Android() {
+  return (
+    <section id="android" aria-labelledby="android-title" className="border-t border-line py-20 sm:py-28">
+      <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-12 lg:gap-16`}>
+        <div className="rise order-2 flex justify-center lg:order-1 lg:col-span-5">
+          {/* A phone's outline around a real screenshot of the app, on the example profile. */}
+          <div className="w-full max-w-[300px] rounded-[2.4rem] border border-line-strong bg-ink p-2.5 shadow-xl">
+            {/* biome-ignore lint/performance/noImgElement: a static export; the two sizes are already made. */}
+            <img
+              src="/android/phone-dashboard-540.webp"
+              srcSet="/android/phone-dashboard-540.webp 540w, /android/phone-dashboard-1080.webp 1080w"
+              sizes="300px"
+              width={540}
+              height={1125}
+              loading="lazy"
+              alt="The Android app's dashboard on the example profile: today's supplements, meal and walk to tick off, with Dashboard, Blood, Body, Habits and More along the bottom"
+              className="block w-full rounded-[1.9rem]"
+            />
+          </div>
+        </div>
+
+        <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="rise">
+            <Heading id="android-title">On your phone, too.</Heading>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
+              The Android app is the same app as on your computer: results, charts, biological age, habits and the research pages. Each person's profile
+              stays in the phone's own storage, with no account and no cloud.
+            </p>
+          </div>
+
+          <div className="rise mt-10 rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <div className="flex items-center gap-4">
+              {/* Google's own Health Connect icon, unaltered, on a white background as its guidelines ask. */}
+              {/* biome-ignore lint/performance/noImgElement: a static export; next/image has nothing to optimise here. */}
+              <img src="/android/health-connect-logo.png" alt="" width={48} height={48} className="size-12 shrink-0" />
+              <div>
+                <h3 className="text-lg font-medium text-ink">Works with Health Connect</h3>
+                <p className="text-[15px] leading-relaxed text-ink-2">
+                  Android's own place for health data, which apps like Samsung Health, Fitbit, Garmin Connect, Oura and Withings write to.
+                </p>
+              </div>
+            </div>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="What the app can read">
+              {HEALTH_CONNECT_READS.map((r) => (
+                <li key={r} className="rounded-full border border-line bg-sunken px-3 py-1 text-sm text-ink">
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
+              Read only, only what you allow, one value a day, and only when you press Read my data. When your watch's app doesn't share resting heart rate or
+              active time, the app works out your heart rate while asleep and an estimate of active minutes, and says so.
+            </p>
+          </div>
+
+          <ul className="rise mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <li>
+              <h3 className="font-medium text-ink">Brain on the phone</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">
+                With your own key for Anthropic, OpenAI or Mistral, or by signing in to OpenRouter. Keys stay in Android's keystore. The research servers run on
+                the phone too.
+              </p>
+            </li>
+            <li>
+              <h3 className="font-medium text-ink">Coming next: sync with your computer</h3>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">
+                Pair the phone with the desktop app on your home network, so both have the same profiles, and use your computer's Claude Code, Codex or local
+                models from the phone.
+              </p>
+            </li>
+          </ul>
+
+          <div className="rise mt-10 flex flex-wrap items-center gap-5">
+            <a href={ANDROID_APK} className={PRIMARY}>
+              Download for Android
+            </a>
+            <div className="hidden items-center gap-3 md:flex">
+              {/* biome-ignore lint/performance/noImgElement: a static export; next/image has nothing to optimise in an SVG. */}
+              <img src="/android-apk-qr.svg" alt="QR code for the Android app download" width="72" height="72" className="rounded-md border border-line bg-white p-1" />
+              <p className="max-w-48 text-sm leading-relaxed text-ink-2">Or scan with your phone's camera.</p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-ink-2">
+            Android 9 or newer, 64-bit. From GitHub, not Google Play. Health Connect is a trademark of Google LLC.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ——— Try it ——— */
 
 export function TryIt() {
@@ -594,7 +708,7 @@ export function TryIt() {
           <Heading id="try-title">Try it now, with five years of example results.</Heading>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
             The online demo is the app itself, running in your browser with the example profile.
-            Everything works except Brain, the assistant, which needs the desktop app. Anything you add
+            Everything works except Brain, the assistant, which needs the desktop or Android app. Anything you add
             stays in your browser.
           </p>
         </div>
@@ -950,6 +1064,12 @@ export function Calculators() {
 /* ——— Download ——— */
 
 const OS_ICON: Record<string, ReactNode> = {
+  android: (
+    <>
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+      <path d="M10.5 18.5h3" />
+    </>
+  ),
   windows: <path d="M3 5.5l7-1v7H3zM11 4.3L21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.3z" fill="currentColor" stroke="none" />,
   mac: (
     <path
@@ -978,8 +1098,9 @@ export function Download() {
           </div>
           <div className="lg:col-span-6">
             <p className="text-lg leading-relaxed text-ink-2">
-              Free, for Windows, macOS and Linux. The desktop app brings its own local server, so there's nothing else to install for tracking, imports,
-              backups or AI models. It checks for new versions and asks before installing one; nothing about you is sent when it checks.
+              Free, for Windows, macOS, Linux and Android. The desktop app brings its own local server, so there's nothing else to install for tracking,
+              imports, backups or AI models. It checks for new versions and asks before installing one; nothing about you is sent when it checks. The
+              Android app keeps everything on the phone, reads Health Connect, and runs Brain with your own API key or OpenRouter.
             </p>
             <p className="mt-3 text-sm text-ink-2">
               Version {RELEASE.version}, released {RELEASED}.{" "}
@@ -990,7 +1111,7 @@ export function Download() {
           </div>
         </div>
 
-        <ul className="mt-10 grid gap-3 md:grid-cols-3">
+        <ul className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {DOWNLOADS.map((d) => (
             <li key={d.os} className="rise flex flex-col rounded-xl border border-line bg-surface p-5 sm:p-6">
               <div className="flex items-center gap-3">
@@ -1041,6 +1162,14 @@ export function Download() {
                   </a>
                 ))}
               </div>
+              {d.os === "android" && (
+                // On a computer: scan it with the phone. A phone already has the button above.
+                <div className="mt-4 hidden items-center gap-3 md:flex">
+                  {/* biome-ignore lint/performance/noImgElement: a static export; next/image has nothing to optimise in an SVG. */}
+                  <img src="/android-apk-qr.svg" alt="QR code for the Android app download" width="96" height="96" className="rounded-md border border-line bg-white p-1" />
+                  <p className="text-sm leading-relaxed text-ink-2">Scan with your phone's camera.</p>
+                </div>
+              )}
               {d.tip && <p className="mt-4 text-sm leading-relaxed text-ink-2">{d.tip}</p>}
             </li>
           ))}
@@ -1146,7 +1275,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Does it work on a phone?",
-    a: "The desktop app is for Windows, macOS and Linux. Every page is also built for phone screens, so the online demo works on a phone, with its data kept in that phone's browser.",
+    a: "Yes, on Android (9 or newer): the same app, with profiles kept on the phone, Health Connect for your watch's data and Brain with your own API key or OpenRouter. It's downloaded from GitHub, not Google Play. Syncing with the desktop app comes later. On an iPhone, the online demo works in the browser.",
   },
   {
     q: "Can I track my family too?",

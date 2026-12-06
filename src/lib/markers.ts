@@ -141,7 +141,11 @@ export function resolveRange(m: Marker, person: { sex?: Sex; age?: number; faste
   if (ranges.length === 0) return undefined;
   const bySex = person.sex ? ranges.filter((r) => r.sex === person.sex) : [];
   const general = ranges.filter((r) => r.sex === undefined);
-  const pick = bySex.length ? bySex : general.length ? general : ranges;
+  // As the app: never another sex's range (a woman's testosterone against men's). Without a known sex, ranges for
+  // both sexes are combined; a range written for one sex only isn't used.
+  const sexes = new Set(ranges.map((r) => r.sex).filter((s) => s !== undefined));
+  const pick = bySex.length ? bySex : general.length ? general : !person.sex && sexes.size > 1 ? ranges : [];
+  if (pick.length === 0) return undefined;
   const comparison = m.comparisonOnly ? { comparisonOnly: true } : undefined;
   if (pick.length === 1) return { low: pick[0].low, high: pick[0].high, ...comparison };
   const lows = pick.map((r) => r.low).filter((v): v is number => v !== undefined);

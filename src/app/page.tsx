@@ -1,4 +1,5 @@
 import {
+  Android,
   Brain,
   Calculators,
   Doctor,
@@ -118,6 +119,7 @@ export default function Home() {
         <ThenAndNow />
         <Doctor />
         <More />
+        <Android />
         <TryIt />
         <Privacy />
         <Methods />

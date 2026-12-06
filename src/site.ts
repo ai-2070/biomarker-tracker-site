@@ -29,8 +29,8 @@ export const SITE = {
  * below, if the build renames them); every button follows.
  */
 export const RELEASE = {
-  version: "1.1.0",
-  date: "2026-11-28",
+  version: "1.2.0",
+  date: "2026-12-06",
 } as const;
 
 const tag = `v${RELEASE.version}`;
@@ -39,7 +39,13 @@ const file = (name: string) => `${SITE.repo}/releases/download/${tag}/Biomarker.
 /** The release's page on GitHub: notes, every file and the update signatures. */
 export const RELEASE_PAGE = `${SITE.repo}/releases/tag/${tag}`;
 
-export type Os = "windows" | "mac" | "linux";
+export type Os = "windows" | "mac" | "linux" | "android";
+
+/**
+ * The Android app's file keeps one name in every release, so this link and the QR code
+ * (public/android-apk-qr.svg, the same one the app's Devices page shows) always give the newest.
+ */
+export const ANDROID_APK = `${SITE.repo}/releases/latest/download/biomarker-tracker-android.apk`;
 
 /**
  * One card per system, the files in the order the release notes recommend
@@ -73,6 +79,13 @@ export const DOWNLOADS: { os: Os; name: string; needs: string; files: { label: s
       { label: "Ubuntu, Debian", detail: "Package (.deb)", href: file("amd64.deb") },
       { label: "Other distributions", detail: "AppImage", href: file("amd64.AppImage") },
     ],
+  },
+  {
+    os: "android",
+    name: "Android",
+    needs: "Android 9 or newer, 64-bit",
+    files: [{ label: "Download for Android", detail: "App (.apk), not on Google Play", href: ANDROID_APK }],
+    tip: "Open the downloaded file and allow installing from your browser when Android asks. New versions install over it and keep your data.",
   },
 ];
 

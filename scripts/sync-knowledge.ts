@@ -190,7 +190,10 @@ for (const d of defs) {
     aliases,
     canonicalUnit: d.canonicalUnit,
     conversions: d.conversions,
-    ...(d.defaultRanges ? { defaultRanges: d.defaultRanges } : {}),
+    // Ranges for the app's own calculated values (calculatedOnly) never apply to a lab's result, and the site shows only those.
+    ...(d.defaultRanges?.some((r: { calculatedOnly?: boolean }) => !r.calculatedOnly)
+      ? { defaultRanges: d.defaultRanges.filter((r: { calculatedOnly?: boolean }) => !r.calculatedOnly) }
+      : {}),
     ...(d.comparisonOnly ? { comparisonOnly: true } : {}),
     ...(d.criticalRange ? { criticalRange: d.criticalRange } : {}),
     ...(d.rangeNote ? { rangeNote: d.rangeNote } : {}),
