@@ -37,7 +37,7 @@ These run in the browser, with the app's own code, and send nothing anywhere.
 
 ## Download
 
-Free, version 1.2.0 (released 2026-12-06). The desktop app is for Windows 10 or 11, macOS 12 or later and Linux; the Android app for Android 9 or newer, from GitHub, not Google Play. The Android app keeps profiles on the phone, reads Health Connect and runs the assistant with the user's own API key or OpenRouter. The app also runs from source with Bun, and the online demo runs in any browser.
+Free, version 1.2.1 (released 2026-12-13). The desktop app is for Windows 10 or 11, macOS 12 or later and Linux; the Android app for Android 9 or newer, from GitHub, not Google Play. The Android app keeps profiles on the phone, reads Health Connect and runs the assistant with the user's own API key or OpenRouter. The app also runs from source with Bun, and the online demo runs in any browser.
 
 - [Downloads](https://biomarkers.ai2070.net/#download): every system, with install notes
 - [Android app (APK)](https://github.com/ai-2070/biomarker-tracker/releases/latest/download/biomarker-tracker-android.apk): the newest version
